@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1a">
+<title>VISION IA PREMIUM — Business Flow OS</title>
+<style>
+:root{--bg:#080d1a;--panel:#111a2d;--panel2:#0d1526;--line:#263653;--gold:#e5bd63;--blue:#77b7ff;--text:#f4f7fb;--muted:#9eacc2;--green:#63d6a5;--red:#ff8f8f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#182c4d 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#1a2942;color:var(--text);font-weight:650}button:hover{border-color:var(--gold)}button.primary{background:linear-gradient(110deg,#d9ac4d,#f0d48a);color:#101827;border:0}button.ghost{background:transparent}.wrap{max-width:1180px;margin:auto;padding:22px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#e5bd63,#4b91df);display:grid;place-items:center;color:#07101f;font-weight:900;font-size:20px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}.brand h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.hero{padding:25px 0 20px}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:0 0 9px;max-width:780px}.hero h2 span{color:var(--gold)}.hero p{color:var(--muted);max-width:720px;margin:0}.notice{border:1px solid #6c592e;background:#2a2416;color:#f4dca3;border-radius:12px;padding:10px 13px;font-size:12px;margin:18px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.metric,.panel{background:linear-gradient(160deg,#141f35,#0f1729);border:1px solid var(--line);border-radius:16px}.metric{padding:15px}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:28px;margin-top:3px}.metric small{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:360px 1fr;gap:15px;align-items:start}.panel{padding:17px}.panel h3{margin:0 0 13px;font-size:16px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:#c5d0e0}.field input,.field textarea,.field select,.toolbar input,.toolbar select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#091324;color:var(--text);outline:none}.field textarea{min-height:86px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:160px}.toolbar select{width:auto;min-width:140px}.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0b1425}.item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item h4{margin:0 0 3px;font-size:14px}.meta{color:var(--muted);font-size:11px}.desc{font-size:12px;color:#c8d2e1;margin:8px 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chip{font-size:10px;padding:3px 8px;border-radius:99px;background:#1b2b45;color:#c6d9f4}.chip.high{background:#452626;color:#ffc1b8}.chip.done{background:#143c32;color:#9ce7c8}.chip.wait{background:#43391f;color:#f5d58b}.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.item-actions button{font-size:11px;padding:6px 9px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.foot{color:var(--muted);font-size:11px;margin-top:18px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173c32;border:1px solid #367e68;color:#c7f5e5;padding:10px 15px;border-radius:10px;display:none;z-index:5}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:460px){.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:23px}.two{grid-template-columns:1fr}.wrap{padding-inline:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">V</div><div><div class="eyebrow">VISION IA PREMIUM</div><h1>Business Flow OS</h1><div class="sub">Centre de traitement des demandes et opérations</div></div></div>
+ <div class="top-actions"><button class="ghost" id="exportBtn">Exporter CSV</button><button class="ghost" id="resetBtn">Réinitialiser la démo</button></div>
+</header>
+<section class="hero"><h2>Les demandes arrivent. <span>Le suivi ne se perd plus.</span></h2><p>Un espace simple pour enregistrer les demandes, les transformer en actions, suivre les responsables et visualiser ce qui reste à traiter.</p></section>
+<div class="notice">MODE PROTOTYPE — données enregistrées uniquement dans ce navigateur. Utilise des informations fictives. Pas de connexion à un CRM, à une messagerie ou à un service externe.</div>
+<section class="metrics">
+ <div class="metric"><div class="label">Demandes enregistrées</div><strong id="mTotal">0</strong><small>Sur cet appareil</small></div>
+ <div class="metric"><div class="label">À traiter</div><strong id="mOpen">0</strong><small>Reçues ou en cours</small></div>
+ <div class="metric"><div class="label">En attente</div><strong id="mWait">0</strong><small>Information / réponse attendue</small></div>
+ <div class="metric"><div class="label">Terminées</div><strong id="mDone">0</strong><small>Actions clôturées</small></div>
+</section>
+<main class="layout">
+ <section class="panel">
+  <h3>＋ Nouvelle demande</h3>
+  <form id="requestForm">
+   <div class="field"><label for="title">Objet de la demande *</label><input id="title" required maxlength="90" placeholder="Ex. Demande de devis, problème de livraison…"></div>
+   <div class="field"><label for="customer">Client / service (fictif)</label><input id="customer" maxlength="60" placeholder="Ex. Client Démo"></div>
+   <div class="field"><label for="description">Description</label><textarea id="description" maxlength="600" placeholder="Que faut-il comprendre ou résoudre ?"></textarea></div>
+   <div class="two">
+    <div class="field"><label for="channel">Canal</label><select id="channel"><option>Email</option><option>Téléphone</option><option>Formulaire</option><option>En personne</option><option>Autre</option></select></div>
+    <div class="field"><label for="priority">Priorité</label><select id="priority"><option value="Normale">Normale</option><option value="Haute">Haute</option><option value="Basse">Basse</option></select></div>
+   </div>
+   <div class="two">
+    <div class="field"><label for="owner">Responsable</label><input id="owner" maxlength="50" placeholder="Ex. Équipe support"></div>
+    <div class="field"><label for="due">Échéance</label><input id="due" type="date"></div>
+   </div>
+   <div class="form-actions"><button class="primary" type="submit">Créer la demande</button><button type="button" id="triageBtn">Pré-tri automatique</button></div>
+  </form>
+  <div class="foot" id="triageResult">Le pré-tri utilise des règles locales simples. Ce n'est pas un modèle d'IA générative.</div>
+ </section>
+ <section class="panel">
+  <h3>Tableau de suivi</h3>
+  <div class="toolbar"><input id="search" placeholder="Rechercher une demande…"><select id="statusFilter"><option value="Toutes">Tous les statuts</option><option>Reçue</option><option>En cours</option><option>En attente</option><option>Terminée</option></select><select id="priorityFilter"><option value="Toutes">Toutes priorités</option><option>Haute</option><option>Normale</option><option>Basse</option></select></div>
+  <div class="list" id="requestList"></div>
+ </section>
+</main>
+<div class="foot">VISION IA PREMIUM · Business Flow OS · Prototype éducatif v0.1 · Aucune donnée envoyée à un serveur.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='vip_business_flow_demo_v1';
+const seed=[
+{id:1,title:'Demande de devis — site vitrine',customer:'Entreprise Démo A',description:'Préparer une première estimation et confirmer le périmètre du besoin.',channel:'Email',priority:'Haute',owner:'Équipe commerciale',due:datePlus(2),status:'Reçue',created:new Date().toISOString()},
+{id:2,title:'Suivi d’une livraison',customer:'Client Démo B',description:'Vérifier le statut de livraison et informer le client.',channel:'Téléphone',priority:'Normale',owner:'Opérations',due:datePlus(1),status:'En cours',created:new Date(Date.now()-86400000).toISOString()},
+{id:3,title:'Validation d’un document',customer:'Service interne',description:'Attendre le retour du responsable avant clôture.',channel:'Formulaire',priority:'Basse',owner:'Administration',due:datePlus(4),status:'En attente',created:new Date(Date.now()-172800000).toISOString()}
+];
+function datePlus(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:seed}catch{return seed}}
+let rows=load();
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(rows));render()}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1900)}
+function render(){
+ $('mTotal').textContent=rows.length;$('mOpen').textContent=rows.filter(x=>['Reçue','En cours'].includes(x.status)).length;$('mWait').textContent=rows.filter(x=>x.status==='En attente').length;$('mDone').textContent=rows.filter(x=>x.status==='Terminée').length;
+ const q=$('search').value.toLowerCase(),st=$('statusFilter').value,pr=$('priorityFilter').value;
+ const filtered=rows.filter(x=>(st==='Toutes'||x.status===st)&&(pr==='Toutes'||x.priority===pr)&&[x.title,x.customer,x.description,x.owner].join(' ').toLowerCase().includes(q)).sort((a,b)=>new Date(b.created)-new Date(a.created));
+ $('requestList').innerHTML=filtered.length?filtered.map(x=>`<article class="item"><div class="item-head"><div><h4>${safe(x.title)}</h4><div class="meta">${safe(x.customer||'Sans client')} · ${safe(x.channel)} · ${new Date(x.created).toLocaleDateString('fr-FR')}</div></div><span class="chip ${x.priority==='Haute'?'high':''}">${safe(x.priority)}</span></div><p class="desc">${safe(x.description||'Aucune description')}</p><div class="meta">Responsable : ${safe(x.owner||'Non attribué')} · Échéance : ${safe(x.due||'Non définie')}</div><div class="chips"><span class="chip ${x.status==='Terminée'?'done':x.status==='En attente'?'wait':''}">${safe(x.status)}</span></div><div class="item-actions"><button data-next="${x.id}">Étape suivante</button><button data-edit="${x.id}">Modifier le statut</button><button data-delete="${x.id}">Supprimer</button></div></article>`).join(''):'<div class="empty">Aucune demande ne correspond à ces filtres.</div>';
+}
+$('requestForm').addEventListener('submit',e=>{e.preventDefault();const title=$('title').value.trim();if(!title)return;rows.unshift({id:Date.now(),title,customer:$('customer').value.trim(),description:$('description').value.trim(),channel:$('channel').value,priority:$('priority').value,owner:$('owner').value.trim(),due:$('due').value,status:'Reçue',created:new Date().toISOString()});save();e.target.reset();$('triageResult').textContent='Demande enregistrée localement. Vérifie le responsable et l’échéance.';toast('Demande ajoutée')});
+$('requestList').addEventListener('click',e=>{const n=e.target.closest('button');if(!n)return;const id=Number(n.dataset.next||n.dataset.edit||n.dataset.delete),x=rows.find(r=>r.id===id);if(!x)return;if(n.dataset.delete){if(confirm('Supprimer cette demande de la démo ?')){rows=rows.filter(r=>r.id!==id);save();toast('Demande supprimée')}}else if(n.dataset.next){const seq=['Reçue','En cours','En attente','Terminée'];x.status=seq[(seq.indexOf(x.status)+1)%seq.length];save();toast('Statut mis à jour')}else{const s=prompt('Nouveau statut : Reçue, En cours, En attente ou Terminée',x.status);if(['Reçue','En cours','En attente','Terminée'].includes(s)){x.status=s;save();toast('Statut mis à jour')}}});
+['search','statusFilter','priorityFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('triageBtn').addEventListener('click',()=>{const t=($('title').value+' '+$('description').value).toLowerCase();let cat='Demande générale',p='Normale',next='Clarifier le besoin et définir la prochaine action.';if(/facture|paiement|devis|prix|commande/.test(t)){cat='Commercial / administratif';next='Vérifier les informations, puis préparer une réponse ou un document.'}if(/urgent|bloqu|panne|erreur|retard|incident/.test(t)){p='Haute';next='Évaluer l’impact et affecter rapidement un responsable.'}if(/livraison|expédition|colis/.test(t)){cat='Opérations / livraison';next='Vérifier le statut opérationnel et informer la personne concernée.'}if(/rendez-vous|appel|réunion/.test(t)){cat='Coordination';next='Proposer une date et confirmer les disponibilités.'}$('priority').value=p;$('triageResult').textContent='Pré-tri local : '+cat+' · Priorité suggérée : '+p+' · Prochaine action : '+next+' (règles locales, à valider par un humain).';});
+$('exportBtn').addEventListener('click',()=>{const cols=['title','customer','description','channel','priority','owner','due','status','created'];const csv=[cols.join(';'),...rows.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(';'))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='vision-business-flow-demo.csv';a.click();URL.revokeObjectURL(a.href);toast('Export CSV préparé')});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Recharger les trois demandes fictives ?')){rows=seed.map(x=>({...x}));save();toast('Démo réinitialisée')}});
+if(!localStorage.getItem(KEY)){rows=seed.map(x=>({...x}));localStorage.setItem(KEY,JSON.stringify(rows))}render();
+</script>
+</body></html>
