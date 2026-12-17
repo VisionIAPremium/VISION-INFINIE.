@@ -1,0 +1,48 @@
+name: StudySprint prototype checks
+on:
+  push:
+    paths:
+      - "apps/studysprint/**"
+      - ".github/workflows/studysprint-check.yml"
+  workflow_dispatch:
+jobs:
+  smoke-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Extract embedded JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("apps/studysprint/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.I|re.S)
+          if not scripts:
+              raise SystemExit("FAIL: no embedded script found")
+          Path("/tmp/studysprint.js").write_text("\n".join(scripts), encoding="utf-8")
+          required = ["studysprint_tasks", "task-form", "filter-status", "filter-priority", "function render", "function escapeHtml"]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("FAIL: missing required feature markers: " + ", ".join(missing))
+          print("PASS: HTML contains the required app markers.")
+          PY
+      - name: Check JavaScript syntax
+        run: node --check /tmp/studysprint.js
+      - name: Verify standalone offline prototype
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("apps/studysprint/index.html").read_text(encoding="utf-8").lower()
+          if "localstorage" not in html:
+              raise SystemExit("FAIL: local persistence marker missing")
+          if "<title>studysprint" not in html:
+              raise SystemExit("FAIL: title missing")
+          if "<script src=" in html or "<link rel=" in html:
+              raise SystemExit("FAIL: external script or stylesheet dependency detected")
+          print("PASS: title, local persistence and no external script/stylesheet dependency.")
+          PY
