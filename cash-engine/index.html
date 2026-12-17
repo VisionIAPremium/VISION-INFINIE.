@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KEITA SOLUTION AI Cash Engine — cockpit de gestion des demandes, propositions et performances d'un studio IA/no-code.">
+<title>KEITA SOLUTION — AI Cash Engine</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#293b55;--text:#f4f6fb;--muted:#a9b6ca;--gold:#e8bd62;--blue:#69bdf5;--green:#73d6a0;--red:#f08d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#1b3857 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1280px;margin:auto;padding:0 22px}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:900;letter-spacing:.11em}.brand b{color:var(--gold)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:11px}.hero{padding:42px 0 25px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:10px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:760px;font-size:16px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:10px 14px;font-weight:750}.btn.primary{background:var(--gold);border-color:var(--gold);color:#17130a}.btn.ghost{background:transparent}.btn.danger{border-color:#6a3941;color:#ffb4b4}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}.nav button{background:transparent;border:1px solid transparent;border-radius:9px;padding:9px 12px;color:var(--muted)}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}main{padding:24px 0 55px}.view{display:none}.view.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 16px}.section-title h2{margin:0;font-size:25px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.grid.two{grid-template-columns:repeat(2,1fr)}.panel,.metric,.service{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:15px;padding:18px}.metric small{color:var(--muted);display:block}.metric strong{display:block;font-size:29px;margin:5px 0;color:var(--gold);font-variant-numeric:tabular-nums}.metric em{font-style:normal;color:var(--muted);font-size:11px}.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.panel h3{margin:0 0 12px}.bar{height:9px;background:#253750;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));width:0}.field{width:100%;background:#0a1422;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px;margin:6px 0 12px}.field:focus{outline:2px solid #477ba8}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.field-label{font-size:12px;color:var(--muted)}textarea.field{min-height:90px;resize:vertical}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:650}td strong{color:var(--text)}.status{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted);font-size:10px}.status.new{color:var(--blue)}.status.approved{color:var(--green)}.service{min-height:160px}.service h3{margin:8px 0}.service .price{font-size:23px;color:var(--gold);font-weight:850}.service p{color:var(--muted);font-size:12px}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#171d29;color:var(--muted);font-size:12px;margin:14px 0;border-radius:0 8px 8px 0}.empty{padding:20px;color:var(--muted);text-align:center}.proposal{white-space:pre-wrap;background:#091321;border:1px solid var(--line);padding:15px;border-radius:10px;min-height:150px;color:#dce7f5;font-size:12px}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.tiny{font-size:11px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:11px}.kpi-label{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:12px 0 6px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}@media(max-width:560px){.shell{padding:0 14px}.grid,.grid.two,.form-grid{grid-template-columns:1fr}.top{height:65px}.pill{display:none}.hero{padding-top:30px}.section-title{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">KEITA <b>SOLUTION</b></div><div class="pill">AI CASH ENGINE · PROTOTYPE V0.1</div></header>
+<section class="hero"><div class="eyebrow">Studio IA · No-code · Automatisation</div><h1>Transformer le travail en <span>systèmes utiles.</span></h1><p>Un cockpit unique pour organiser les demandes, préparer des propositions, suivre les projets et mesurer les résultats. Les décisions commerciales et financières restent validées par une personne.</p><div class="actions"><button class="btn primary" onclick="showView('leads')">＋ Ajouter une demande</button><button class="btn" onclick="showView('services')">Voir les services</button></div></section>
+<nav class="nav" aria-label="Navigation principale">
+<button class="active" data-view="dashboard" onclick="showView('dashboard')">Vue générale</button><button data-view="leads" onclick="showView('leads')">Demandes clients</button><button data-view="proposals" onclick="showView('proposals')">Propositions</button><button data-view="services" onclick="showView('services')">Services</button><button data-view="finance" onclick="showView('finance')">Indicateurs</button>
+</nav>
+<main>
+<section id="dashboard" class="view active">
+<div class="section-title"><div><div class="eyebrow">Pilotage</div><h2>Vue générale</h2><div class="muted">Données de démonstration stockées sur cet appareil.</div></div><button class="btn" onclick="exportData()">Exporter les données</button></div>
+<div class="grid">
+<div class="metric"><small>Demandes enregistrées</small><strong id="kLeads">0</strong><em>Contacts saisis manuellement</em></div>
+<div class="metric"><small>Propositions préparées</small><strong id="kProps">0</strong><em>Documents générés</em></div>
+<div class="metric"><small>Valeur potentielle</small><strong id="kPotential">0 €</strong><em>Montants proposés, non encaissés</em></div>
+<div class="metric"><small>Revenus confirmés</small><strong id="kRevenue">0 €</strong><em>À enregistrer après vérification</em></div>
+</div>
+<div class="cols">
+<div class="panel"><h3>Parcours de travail</h3><div class="kpi-label"><span>Demandes → propositions</span><strong id="conversion">0 %</strong></div><div class="bar"><span id="conversionBar"></span></div><p class="tiny">Indicateur descriptif calculé à partir des données saisies. Il ne prédit pas les ventes.</p><div class="notice">Le système prépare et organise le travail. Il ne garantit aucun client, chiffre d'affaires ou paiement.</div></div>
+<div class="panel"><h3>Prochaine action</h3><p class="muted" id="nextAction">Ajoute une demande client pour commencer.</p><button class="btn primary" onclick="showView('leads')">Ouvrir les demandes</button></div>
+</div>
+</section>
+<section id="leads" class="view">
+<div class="section-title"><div><div class="eyebrow">CRM léger</div><h2>Demandes clients</h2><div class="muted">Enregistre un besoin et son contexte. Évite les données sensibles.</div></div></div>
+<div class="cols">
+<div class="panel"><h3>Nouvelle demande</h3><form id="leadForm"><label class="field-label">Nom ou organisation<input class="field" name="name" required maxlength="90" placeholder="Ex. Atelier Exemple"></label><label class="field-label">Adresse e-mail de contact<input class="field" name="email" type="email" maxlength="120" placeholder="contact@exemple.fr"></label><label class="field-label">Besoin principal<select class="field" name="service"><option>Automatisation de processus</option><option>Assistant IA interne</option><option>Site ou application no-code</option><option>Formation IA et no-code</option><option>Audit de processus</option></select></label><label class="field-label">Description du besoin<textarea class="field" name="need" required maxlength="1200" placeholder="Quel processus souhaite-t-on améliorer ?"></textarea></label><label class="field-label">Budget indicatif (€), facultatif<input class="field" name="budget" type="number" min="0" max="1000000" step="1" placeholder="Non défini"></label><button class="btn primary" type="submit">Enregistrer la demande</button></form></div>
+<div class="panel"><h3>Registre des demandes</h3><div id="leadList" class="table-wrap"><div class="empty">Aucune demande pour le moment.</div></div></div>
+</div>
+</section>
+<section id="proposals" class="view">
+<div class="section-title"><div><div class="eyebrow">Préparation assistée</div><h2>Propositions commerciales</h2><div class="muted">Générateur de brouillons à relire avant tout envoi.</div></div></div>
+<div class="cols">
+<div class="panel"><h3>Créer un brouillon</h3><label class="field-label">Demande associée<select id="proposalLead" class="field"></select></label><label class="field-label">Prix proposé (€)<input id="proposalPrice" class="field" type="number" min="0" max="1000000" step="1" placeholder="À définir après estimation"></label><label class="field-label">Délai indicatif<input id="proposalDelay" class="field" maxlength="80" placeholder="Ex. à convenir après cadrage"></label><button class="btn primary" onclick="makeProposal()">Générer le brouillon</button></div>
+<div class="panel"><h3>Brouillon généré</h3><div id="proposalOutput" class="proposal">Sélectionne une demande pour préparer une proposition.</div><div class="actions"><button class="btn" onclick="copyProposal()">Copier le texte</button><button class="btn" onclick="saveProposal()">Enregistrer le brouillon</button></div><p class="tiny">Ce générateur utilise un modèle local. Il n'appelle pas de modèle IA et ne transmet aucun message.</p></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3>Historique des propositions</h3><div id="proposalList" class="table-wrap"><div class="empty">Aucune proposition enregistrée.</div></div></div>
+</section>
+<section id="services" class="view">
+<div class="section-title"><div><div class="eyebrow">Catalogue initial</div><h2>Services numériques</h2><div class="muted">Offres de démonstration à cadrer, chiffrer et valider avant publication.</div></div></div>
+<div class="grid">
+<article class="service"><div class="eyebrow">01 · Processus</div><h3>Automatisation no-code</h3><div class="price">Sur devis</div><p>Cartographie d'une tâche répétitive et prototype d'un workflow avec validation humaine.</p></article>
+<article class="service"><div class="eyebrow">02 · IA</div><h3>Assistant IA métier</h3><div class="price">Sur devis</div><p>Prototype d'assistant fondé sur des documents autorisés et un périmètre défini.</p></article>
+<article class="service"><div class="eyebrow">03 · Produit</div><h3>Application no-code</h3><div class="price">Sur devis</div><p>Maquette fonctionnelle, parcours utilisateur et test d'un besoin précis.</p></article>
+<article class="service"><div class="eyebrow">04 · Compétences</div><h3>Formation IA pratique</h3><div class="price">Sur devis</div><p>Ateliers d'initiation aux prompts, agents IA, automatisations et bonnes pratiques.</p></article>
+</div>
+<div class="notice">Aucun tarif, statut d'entreprise, certification ou résultat commercial n'est revendiqué par ce prototype.</div>
+</section>
+<section id="finance" class="view">
+<div class="section-title"><div><div class="eyebrow">Mesure et contrôle</div><h2>Indicateurs financiers</h2><div class="muted">Saisie manuelle des montants vérifiés. Ce tableau n'est ni une comptabilité ni un outil fiscal.</div></div></div>
+<div class="cols">
+<div class="panel"><h3>Enregistrer un revenu confirmé</h3><form id="revenueForm"><label class="field-label">Libellé<input class="field" name="label" required maxlength="100" placeholder="Ex. Projet livré"></label><label class="field-label">Montant reçu (€)<input class="field" name="amount" type="number" min="0.01" max="10000000" step=".01" required></label><label class="field-label">Date<input class="field" name="date" type="date" required></label><button class="btn primary" type="submit">Enregistrer le montant</button></form></div>
+<div class="panel"><h3>Journal des revenus</h3><div id="revenueList"><div class="empty">Aucun revenu enregistré.</div></div><div class="notice">N'enregistre que des montants réellement reçus et vérifiés. Les impôts, cotisations, remboursements et frais ne sont pas calculés ici.</div></div>
+</div>
+</section>
+</main>
+<footer class="footer"><strong>KEITA SOLUTION · AI CASH ENGINE</strong><br>Prototype local V0.1 · Pas de compte, pas de serveur, pas d'IA connectée, pas de paiement automatisé.<br>Les données restent dans le stockage local du navigateur. Ne saisis pas de données confidentielles. Exporte régulièrement tes données et conserve une sauvegarde sécurisée.</footer>
+</div>
+<script>
+const KEY='keita_solution_cash_engine_v01';
+let state={leads:[],proposals:[],revenues:[]},draft='';
+try{const saved=localStorage.getItem(KEY);if(saved)state={...state,...JSON.parse(saved)}}catch(e){}
+const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='proposals')fillLeadSelect();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){
+document.getElementById('kLeads').textContent=state.leads.length;
+document.getElementById('kProps').textContent=state.proposals.length;
+document.getElementById('kPotential').textContent=euro(state.proposals.reduce((a,p)=>a+Number(p.price||0),0));
+document.getElementById('kRevenue').textContent=euro(state.revenues.reduce((a,r)=>a+Number(r.amount||0),0));
+const rate=state.leads.length?Math.round(state.proposals.length/state.leads.length*100):0;
+document.getElementById('conversion').textContent=rate+' %';document.getElementById('conversionBar').style.width=Math.min(rate,100)+'%';
+document.getElementById('nextAction').textContent=state.leads.length?'Relis les demandes et prépare une proposition adaptée.':'Ajoute une demande client pour commencer.';
+document.getElementById('leadList').innerHTML=state.leads.length?'<table><thead><tr><th>Organisation</th><th>Besoin</th><th>Budget indicatif</th><th>Action</th></tr></thead><tbody>'+state.leads.map(l=>'<tr><td><strong>'+esc(l.name)+'</strong><br><span class="tiny">'+esc(l.email||'Sans e-mail')+'</span></td><td>'+esc(l.service)+'</td><td>'+(l.budget?euro(l.budget):'—')+'</td><td><button class="btn" onclick="useLead(\''+l.id+'\')">Proposer</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">Aucune demande pour le moment.</div>';
+document.getElementById('proposalList').innerHTML=state.proposals.length?'<table><thead><tr><th>Client</th><th>Prix proposé</th><th>Délai</th><th>Statut</th></tr></thead><tbody>'+state.proposals.map(p=>'<tr><td>'+esc(p.client)+'</td><td>'+euro(p.price)+'</td><td>'+esc(p.delay)+'</td><td><span class="status">Brouillon</span></td></tr>').join('')+'</tbody></table>':'<div class="empty">Aucune proposition enregistrée.</div>';
+document.getElementById('revenueList').innerHTML=state.revenues.length?'<div class="table-wrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Montant</th></tr></thead><tbody>'+state.revenues.map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.label)+'</td><td>'+euro(r.amount)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Aucun revenu enregistré.</div>';
+fillLeadSelect();
+}
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);state.leads.unshift({id:Date.now().toString(),name:f.get('name').trim(),email:f.get('email').trim(),service:f.get('service'),need:f.get('need').trim(),budget:f.get('budget')});e.target.reset();persist();});
+function fillLeadSelect(){const s=document.getElementById('proposalLead');if(!s)return;const old=s.value;s.innerHTML=state.leads.length?state.leads.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+' — '+esc(l.service)+'</option>').join(''):'<option value="">Aucune demande disponible</option>';if(state.leads.some(l=>l.id===old))s.value=old}
+function useLead(id){showView('proposals');fillLeadSelect();document.getElementById('proposalLead').value=id;makeProposal()}
+function makeProposal(){const l=state.leads.find(x=>x.id===document.getElementById('proposalLead').value);if(!l){document.getElementById('proposalOutput').textContent='Ajoute d’abord une demande client.';return}const price=document.getElementById('proposalPrice').value;const delay=document.getElementById('proposalDelay').value||'À convenir après cadrage';draft='KEITA SOLUTION — PROPOSITION DE MISSION\n\nÀ l’attention de : '+l.name+'\nObjet : '+l.service+'\n\n1. Votre besoin\n'+l.need+'\n\n2. Approche proposée\nNous proposons un échange de cadrage afin de confirmer le périmètre, les contraintes, les données autorisées et les critères de réussite. Une solution pilote sera définie avant tout engagement.\n\n3. Budget indicatif\n'+(price?euro(price):'À établir après estimation détaillée')+'\n\n4. Délai indicatif\n'+delay+'\n\n5. Prochaine étape\nValider le périmètre, les livrables, les responsabilités et les conditions par écrit. Cette proposition est un brouillon non contractuel, à relire et valider avant envoi.\n\nKEITA SOLUTION';document.getElementById('proposalOutput').textContent=draft}
+function saveProposal(){const l=state.leads.find(x=>x.id===document.getElementById('proposalLead').value);if(!l||!draft){alert('Génère d’abord un brouillon associé à une demande.');return}state.proposals.unshift({id:Date.now().toString(),client:l.name,price:Number(document.getElementById('proposalPrice').value)||0,delay:document.getElementById('proposalDelay').value||'À convenir',text:draft});persist()}
+function copyProposal(){if(!draft){alert('Aucun brouillon à copier.');return}navigator.clipboard?.writeText(draft).then(()=>alert('Brouillon copié.')).catch(()=>alert('Copie non disponible sur ce navigateur.'))}
+document.getElementById('revenueForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);state.revenues.unshift({label:f.get('label').trim(),amount:Number(f.get('amount')),date:f.get('date')});e.target.reset();persist()});
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='keita-solution-ai-cash-engine-backup.json';a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
