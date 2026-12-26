@@ -1,8 +1,7 @@
 """Provider adapters for the VISION INFINIE AI Core.
 
-The local provider is deterministic and does not call a model. The remote
-adapter uses an OpenAI-compatible chat-completions endpoint only when explicitly
-configured and invoked by the application.
+The local context provider is deterministic. Optional Ollama and OpenAI-compatible
+adapters are invoked only when explicitly selected by environment configuration.
 """
 from __future__ import annotations
 
@@ -37,6 +36,46 @@ class LocalContextProvider:
             if remaining <= 0:
                 break
         return "Réponse locale fondée uniquement sur les éléments retrouvés :\n" + "\n".join(excerpts)
+
+
+@dataclass
+class OllamaProvider:
+    """Local Ollama chat adapter; never exposes a tool/action execution surface."""
+
+    base_url: str
+    model: str
+    timeout_seconds: int = 60
+
+    def generate(self, prompt: str, context: list[dict], system_instruction: str = "") -> str:
+        if not self.model.strip():
+            raise ValueError("Ollama model identifier must not be empty.")
+        messages = [
+            {"role": "system", "content": system_instruction or "Réponds précisément. Distingue les faits des hypothèses et signale les limites."},
+            {"role": "user", "content": "Contexte autorisé :\n" + json.dumps(context, ensure_ascii=False) + "\n\nMission :\n" + prompt},
+        ]
+        payload = json.dumps({
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+        }).encode("utf-8")
+        request = Request(
+            self.base_url.rstrip("/") + "/api/chat",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urlopen(request, timeout=self.timeout_seconds) as response:
+                result = json.loads(response.read().decode("utf-8"))
+        except Exception as exc:
+            raise RuntimeError(f"Ollama local request failed: {exc}") from exc
+        try:
+            content = result["message"]["content"]
+            if not isinstance(content, str) or not content.strip():
+                raise TypeError("empty message content")
+            return content
+        except (KeyError, TypeError) as exc:
+            raise RuntimeError("Ollama returned an unexpected response format.") from exc
 
 
 @dataclass
