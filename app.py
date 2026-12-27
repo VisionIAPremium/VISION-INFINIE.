@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from core.ai.orchestrator import AICore
 from core.memory.store import MemoryStore
 from core.governance.audit import record_event
+from core.platforms.registry import list_platforms, validate_registry
 
 
 class VisionHandler(BaseHTTPRequestHandler):
@@ -27,8 +28,31 @@ class VisionHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/health":
             self._send(200, {"status": "ok", "service": "VISION INFINIE AI Core"})
-        else:
-            self._send(404, {"error": "Not found"})
+            return
+        if self.path == "/platforms":
+            errors = validate_registry()
+            platforms = [
+                {
+                    "key": item.key,
+                    "name": item.name,
+                    "purpose": item.purpose,
+                    "capabilities": list(item.core_capabilities),
+                    "dependencies": list(item.dependencies),
+                    "acceptance_gates": list(item.acceptance_gates),
+                    "status": item.status.value,
+                }
+                for item in list_platforms()
+            ]
+            self._send(200 if not errors else 503, {
+                "system": "VISION IA PREMIUM",
+                "registry_status": "valid" if not errors else "invalid",
+                "platform_count": len(platforms),
+                "platforms": platforms,
+                "errors": list(errors),
+                "operational_claim": False,
+            })
+            return
+        self._send(404, {"error": "Not found"})
 
     def do_POST(self):
         if self.path != "/ask":
